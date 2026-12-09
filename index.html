@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purble Shop - Full Body Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shop-container">
+    <header class="shop-header">
+      <div class="title-row">
+        <h1>🎩 Purble Shop</h1>
+        <button id="soundBtn" class="icon-btn" onclick="toggleSound()">🔊 Music: ON</button>
+      </div>
+      <div class="toolbar">
+        <select id="modeSelect" onchange="initGame()">
+          <option value="easy">Easy (Direct ✅/❌)</option>
+          <option value="classic" selected>Classic (Purble Logic)</option>
+        </select>
+        <span class="badge-tries" id="triesText">Chances: 7</span>
+        <button class="btn-new" onclick="initGame()">🔄 New</button>
+      </div>
+    </header>
+
+    <!-- Toy Shop Stage -->
+    <div class="shop-stage">
+      <!-- Secret Booth with Sliding Curtains -->
+      <div class="secret-booth">
+        <div class="booth-label">Secret Purble</div>
+        <div class="booth-window">
+          <div id="secretCharacter" class="purble-doll mini-doll"></div>
+          <div class="curtain left-curtain" id="leftCurtain"></div>
+          <div class="curtain right-curtain" id="rightCurtain"></div>
+          <div class="curtain-sign" id="curtainSign">❓</div>
+        </div>
+      </div>
+
+      <!-- Player's Mannequin -->
+      <div class="player-booth">
+        <div class="booth-label">Your Guess</div>
+        <div id="playerCharacter" class="purble-doll"></div>
+      </div>
+    </div>
+
+    <div class="wooden-counter"></div>
+
+    <!-- Color Controls -->
+    <div class="controls" id="controlsArea"></div>
+
+    <button class="btn-guess" id="guessBtn" onclick="checkGuess()">✨ Check Match</button>
+    <div class="status-msg" id="statusMsg"></div>
+
+    <!-- Guess History -->
+    <div class="history" id="historyList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
